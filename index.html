@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WonderWagon Toys — Toronto, Canada (Demo Website)</title>
+<meta name="description" content="WonderWagon Toys in Toronto, Canada: Where every aisle sparks a new adventure. Demo website with sample prices.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);overflow-x:hidden}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;backdrop-filter:blur(14px);background:var(--nav);border-bottom:1px solid var(--line)}
+.logo{font-weight:900;font-size:1.25rem;letter-spacing:.02em}.logo span{color:var(--accent)}
+nav{display:flex;gap:22px;font-weight:700;font-size:.95rem}nav a:hover{color:var(--accent)}
+.burger{display:none;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer}
+.hero{position:relative;min-height:96vh;display:flex;align-items:center;padding:130px 5vw 70px;overflow:hidden;background:var(--heroBg)}
+.hero::before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle at 20% 30%,var(--glow1),transparent 42%),radial-gradient(circle at 82% 20%,var(--glow2),transparent 40%),radial-gradient(circle at 60% 90%,var(--glow3),transparent 45%);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(-3%,-2%) rotate(0)}to{transform:translate(3%,3%) rotate(4deg)}}
+.particles{position:absolute;inset:0;pointer-events:none}.particles i{position:absolute;border-radius:50%;background:var(--accent);opacity:.35;animation:floatUp linear infinite}
+@keyframes floatUp{from{transform:translateY(20px)}to{transform:translateY(-110vh)}}
+.heroIn{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;width:100%;max-width:1240px;margin:auto}
+.eyebrow{display:inline-block;background:var(--accent);color:#fff;padding:7px 16px;border-radius:999px;font-weight:800;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.02;margin:18px 0}
+h1 em{color:var(--accent);font-style:normal}
+.sub{font-size:1.15rem;line-height:1.65;opacity:.88;max-width:560px}
+.cta{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap}
+.btn{background:var(--accent);color:#fff;padding:15px 30px;border-radius:999px;font-weight:900;border:0;cursor:pointer;font-size:1rem;transition:.25s;box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.btn:hover{transform:translateY(-3px) scale(1.02)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--accent);box-shadow:none}
+.heroImg{border-radius:var(--radius);overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.3);transform-style:preserve-3d;transition:transform .2s}
+.heroImg img{width:100%;height:520px;object-fit:cover;animation:slowZoom 12s ease-in-out infinite alternate}
+@keyframes slowZoom{from{transform:scale(1)}to{transform:scale(1.09)}}
+.stats{display:flex;gap:34px;margin-top:36px;flex-wrap:wrap}.stats b{font-size:1.7rem;color:var(--accent);display:block}
+section{padding:84px 5vw}.wrap{max-width:1240px;margin:auto}
+h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:12px}h2 span{color:var(--accent)}
+.lead{opacity:.85;line-height:1.65;max-width:720px;margin-bottom:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px}
+.card{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.1);transition:transform .2s;transform-style:preserve-3d;border:1px solid var(--line)}
+.card img{height:210px;width:100%;object-fit:cover}.card div{padding:22px}
+.card h3{margin-bottom:8px}.card p{opacity:.85;line-height:1.55;font-size:.96rem}
+.price{color:var(--accent);font-weight:900;font-size:1.2rem;margin-top:14px}
+.sample{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.prow{display:flex;justify-content:space-between;gap:16px;background:var(--card);padding:18px 22px;border-radius:16px;border:1px solid var(--line)}
+.prow b{color:var(--accent);white-space:nowrap}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.gal figure{border-radius:var(--radius);overflow:hidden;position:relative;cursor:pointer;box-shadow:0 16px 40px rgba(0,0,0,.15)}
+.gal img{height:300px;width:100%;object-fit:cover;transition:.5s}.gal figure:hover img{transform:scale(1.08)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 20px 16px;color:#fff;font-weight:800;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+.rev{background:var(--card);padding:28px;border-radius:var(--radius);border:1px solid var(--line)}
+.stars{color:#f5a623;letter-spacing:3px;margin-bottom:12px}.rev p{line-height:1.65;opacity:.9}.rev b{display:block;margin-top:16px;color:var(--accent)}
+.faq{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden}
+.faq button{width:100%;text-align:left;background:none;border:0;padding:20px 24px;font:inherit;font-weight:800;cursor:pointer;color:var(--ink);display:flex;justify-content:space-between}
+.faq .ans{max-height:0;overflow:hidden;transition:max-height .4s}.faq .ans p{padding:0 24px 20px;line-height:1.6;opacity:.88}
+.faq.open .ans{max-height:220px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+form{display:grid;gap:16px}label{font-weight:800;font-size:.92rem}
+input,select,textarea{width:100%;padding:15px 18px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;margin-top:7px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+.thanks{display:none;background:var(--accent);color:#fff;padding:22px;border-radius:16px;font-weight:800;line-height:1.55}
+.info p{line-height:1.8;margin-bottom:14px}.info b{color:var(--accent)}
+footer{background:var(--foot);color:#fff;padding:44px 5vw;text-align:center;line-height:1.8}
+.reveal{opacity:0;transform:translateY(34px);transition:.8s}.reveal.in{opacity:1;transform:none}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:90;display:none;align-items:center;justify-content:center;padding:4vw}
+.lightbox img{max-height:88vh;border-radius:18px}.lightbox.open{display:flex}
+@media(max-width:860px){.heroIn,.split{grid-template-columns:1fr}.heroImg img{height:340px}nav{display:none;position:absolute;top:64px;right:5vw;flex-direction:column;background:var(--card);padding:20px;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.2)}nav.open{display:flex}.burger{display:block}}
+/* variants */
+body.toy{--bg:#FFF8EC;--ink:#2B2D5C;--accent:#FF5D73;--card:#fff;--line:#FFE1B8;--nav:rgba(255,248,236,.88);--heroBg:linear-gradient(135deg,#FFF3D6,#FFE3EC 55%,#D9F7EF);--glow1:rgba(255,217,61,.65);--glow2:rgba(255,93,115,.45);--glow3:rgba(6,214,160,.4);--radius:30px;--foot:#2B2D5C;--font:'Segoe UI Rounded','Comic Sans MS',system-ui,sans-serif}
+body.toy .heroImg{border-radius:46% 54% 52% 48%/42% 44% 56% 58%;border:8px solid #FFD93D}
+body.toy .card:nth-child(odd){transform:rotate(-1.2deg)}body.toy .card:nth-child(even){transform:rotate(1.2deg)}
+body.watch{--bg:#0B1220;--ink:#F2E8D5;--accent:#C9A227;--card:#131E33;--line:#2A3A5C;--nav:rgba(11,18,32,.9);--heroBg:linear-gradient(120deg,#070D18,#16263F 60%,#0B1220);--glow1:rgba(201,162,39,.35);--glow2:rgba(70,110,180,.35);--glow3:rgba(201,162,39,.2);--radius:8px;--foot:#05080F;--font:Georgia,'Times New Roman',serif}
+body.watch .heroImg{border:2px solid #C9A227;outline:10px solid rgba(201,162,39,.15)}
+body.watch h1,body.watch h2{letter-spacing:.01em}
+body.tailor{--bg:#F7EFE3;--ink:#3A2226;--accent:#6D1F2C;--card:#FFFDF8;--line:#E4D3BC;--nav:rgba(247,239,227,.9);--heroBg:linear-gradient(160deg,#F7EFE3,#EFE0CB);--glow1:rgba(109,31,44,.22);--glow2:rgba(122,132,74,.3);--glow3:rgba(201,162,39,.3);--radius:4px;--foot:#3A2226;--font:Georgia,'Palatino Linotype',serif}
+body.tailor .heroIn{grid-template-columns:.95fr 1.05fr}
+body.tailor .heroImg{border-radius:999px 999px 8px 8px;border:6px double #6D1F2C}
+body.tailor .card{border-top:5px solid #6D1F2C}
+body.bike{--bg:#F4F8EC;--ink:#123524;--accent:#E85D1F;--card:#fff;--line:#D8E6C3;--nav:rgba(244,248,236,.9);--heroBg:linear-gradient(115deg,#123524 0 52%,#B8E62E 52% 100%);--glow1:rgba(184,230,46,.4);--glow2:rgba(232,93,31,.35);--glow3:rgba(255,255,255,.25);--radius:18px;--foot:#123524;--font:'Arial Narrow',Arial,system-ui,sans-serif}
+body.bike .hero{color:#fff}body.bike .sub{opacity:.95}body.bike h1{text-transform:uppercase;font-style:italic}
+body.bike .heroImg{clip-path:polygon(6% 0,100% 0,94% 100%,0 100%);border-radius:0}
+body.bike .btn.ghost{color:#fff;border-color:#B8E62E}
+body.spa{--bg:#F6F1E7;--ink:#33473A;--accent:#7A9B7E;--card:#FFFDF7;--line:#DCE5D5;--nav:rgba(246,241,231,.9);--heroBg:linear-gradient(150deg,#EDF3E4,#F3EAD8 55%,#E7E0F2);--glow1:rgba(122,155,126,.4);--glow2:rgba(196,181,224,.45);--glow3:rgba(243,220,190,.6);--radius:36px;--foot:#33473A;--font:'Palatino Linotype',Georgia,serif}
+body.spa .heroImg{border-radius:999px 999px 36px 36px}
+body.spa .heroIn{text-align:left}body.spa .card{box-shadow:0 18px 44px rgba(122,155,126,.18)}
+
+/* hero upgrade dec27 */
+.hero{perspective:1300px}
+.heroIn{z-index:3}
+h1{max-width:100%;overflow-wrap:break-word;animation:heroRise 1s ease both}
+.sub,.cta,.stats{animation:heroRise 1s .15s ease both}
+@keyframes heroRise{from{opacity:0;transform:translateY(34px) rotateX(12deg)}to{opacity:1;transform:none}}
+.heroImg{position:relative;animation:heroFloat 6s ease-in-out infinite;will-change:transform;border:3px solid var(--accent)}
+.heroImg::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 48%,transparent 62%);transform:translateX(-120%);animation:shineSweep 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes shineSweep{0%,55%{transform:translateX(-120%)}90%,100%{transform:translateX(120%)}}
+.heroImg img{animation:kenBurns 14s ease-in-out infinite alternate}
+@keyframes kenBurns{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.16) translate(-2.5%,2%)}}
+@keyframes heroFloat{0%,100%{translate:0 0}50%{translate:0 -14px}}
+.stats>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 18px;box-shadow:0 14px 34px rgba(0,0,0,.14)}
+.btn{position:relative;overflow:hidden}
+.heroDeco{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.heroDeco i{position:absolute;display:block}
+@media(max-width:860px){.hero{padding:112px 5vw 54px;min-height:auto}h1{font-size:clamp(2.15rem,11vw,3.1rem)}.heroImg img{height:300px}.stats{gap:12px}.stats>div{padding:10px 14px}.heroDeco{opacity:.55}}
+@media(prefers-reduced-motion:reduce){.heroImg,.heroImg img,.heroDeco i,h1,.sub,.cta,.stats{animation:none!important}}
+
+.heroImg{border-style:dashed;border-width:4px;rotate:-1.5deg}
+.heroDeco i{width:54px;height:54px;border-radius:50%;box-shadow:inset -10px -12px 0 rgba(0,0,0,.14);animation:ballBounce 2.6s ease-in-out infinite}
+.heroDeco i:nth-child(1){left:4%;bottom:8%;background:#FFD93D}
+.heroDeco i:nth-child(2){left:46%;top:12%;width:34px;height:34px;background:#06D6A0;animation-delay:.5s}
+.heroDeco i:nth-child(3){right:4%;bottom:14%;width:42px;height:42px;background:#4CC9F0;animation-delay:1s}
+.heroDeco i:nth-child(4){left:38%;bottom:5%;width:26px;height:26px;background:#FF5D73;animation-delay:1.4s}
+@keyframes ballBounce{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-46px) rotate(28deg)}}
+.particles i:nth-child(3n){background:#FFD93D;border-radius:4px}
+.particles i:nth-child(4n){background:#06D6A0}
+
+</style><script src="pics1.js"></script><script src="pics2.js"></script><script src="pics3.js"></script><script src="pics4.js"></script><script src="pics5.js"></script><script src="pics6.js"></script><script src="pics7.js"></script><script src="pics8.js"></script><script src="pics9.js"></script><script src="pics10.js"></script><script src="pics11.js"></script><script src="pics12.js"></script><script src="pics13.js"></script><script src="pics14.js"></script><script src="pics15.js"></script><script src="pics16.js"></script><script src="pics17.js"></script><script src="pics18.js"></script><script src="pics19.js"></script><script src="pics20.js"></script><script src="pics21.js"></script><script src="pics22.js"></script><script>(function(){function fix(){if(!window.__P)return;document.querySelectorAll('img').forEach(function(el){var s=el.getAttribute('src')||'';var m=s.match(/__PIC(\d+)__/);if(m&&window.__P[m[1]])el.src=window.__P[m[1]];});document.querySelectorAll('[style]').forEach(function(el){var s=el.getAttribute('style')||'';var m=s.match(/__PIC(\d+)__/);if(m&&window.__P[m[1]])el.style.backgroundImage='url('+window.__P[m[1]]+')';});}document.addEventListener('DOMContentLoaded',function(){fix();new MutationObserver(fix).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style']});setInterval(fix,800);});})();</script></head>
+<body class="toy">
+<header class="top"><a class="logo" href="#home">WonderWagon<span>Toys</span></a>
+<button class="burger" id="burger" type="button" aria-label="Open menu">☰ Menu</button>
+<nav id="nav"><a href="#home">Home</a><a href="#offer">What We Offer</a><a href="#prices">Prices</a><a href="#gallery">Gallery</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav></header>
+
+<section class="hero" id="home"><div class="particles" id="particles"></div><div class="heroDeco" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="heroIn"><div>
+<span class="eyebrow">Toronto, Canada · Demo Website</span>
+<h1>Where every aisle sparks a new adventure<em>.</em></h1>
+<p class="sub">Plush friends, wooden trains, clever robots and family games — hand-picked toys that make children laugh, build and imagine.</p>
+<div class="cta"><a class="btn" href="#contact">Send an Enquiry</a><a class="btn ghost" href="#offer">Explore</a></div>
+<div class="stats"><div><b>4.9★</b>sample rating</div><div><b>12+</b>years (sample)</div><div><b>5k+</b>happy customers (sample)</div></div>
+</div>
+<div class="heroImg tilt"><img src="__PIC0__" alt="Children playing with a wooden toy train"></div>
+</div></section>
+
+<section id="offer"><div class="wrap"><h2 class="reveal">What we <span>offer</span></h2>
+<p class="lead reveal">Our most-loved picks at WonderWagon Toys, Toronto, Canada. All prices below are sample/demo prices for this demonstration website.</p>
+<div class="grid"><article class="card tilt reveal"><img src="__PIC1__" alt="Cuddle-soft Plush Friends"><div><h3>Cuddle-soft Plush Friends</h3><p>Giant huggable teddies and plush pals for bedtime and beyond.</p><p class="price">CAD 24.99 <span class="sample">sample price</span></p></div></article><article class="card tilt reveal"><img src="__PIC2__" alt="Rainbow Building Blocks"><div><h3>Rainbow Building Blocks</h3><p>Chunky interlocking blocks that turn little hands into big builders.</p><p class="price">CAD 34.99 <span class="sample">sample price</span></p></div></article><article class="card tilt reveal"><img src="__PIC3__" alt="Talking Robot Buddy"><div><h3>Talking Robot Buddy</h3><p>Lights, sounds and friendly phrases — a first robot friend.</p><p class="price">CAD 59.99 <span class="sample">sample price</span></p></div></article><article class="card tilt reveal"><img src="__PIC4__" alt="Dream Dollhouse Villa"><div><h3>Dream Dollhouse Villa</h3><p>A detailed miniature home with tiny furniture in every room.</p><p class="price">CAD 89.99 <span class="sample">sample price</span></p></div></article></div></div></section>
+
+
+<section id="more-items"><div class="wrap"><h2 class="reveal">More toys to <span>explore</span></h2>
+<p class="lead reveal">More to discover — all prices below are sample/demo prices for this demonstration website.</p>
+<div class="grid"><article class="card tilt reveal"><img src="__PIC5__" alt="Magnetic Tile Building Set"><div><h3>Magnetic Tile Building Set</h3><p>Colourful magnetic tiles for castles, towers and endless building fun.</p><p class="price">CAD 39.99 <span class="sample">sample price</span></p></div></article><article class="card tilt reveal"><img src="__PIC6__" alt="Remote-Control Stunt Car"><div><h3>Remote-Control Stunt Car</h3><p>A flip-and-spin stunt car with easy controls for young drivers.</p><p class="price">CAD 44.99 <span class="sample">sample price</span></p></div></article><article class="card tilt reveal"><img src="__PIC7__" alt="Kids&#x27; Play Kitchen Set"><div><h3>Kids&#x27; Play Kitchen Set</h3><p>A pretend kitchen with pots, utensils and click-turn knobs.</p><p class="price">CAD 79.99 <span class="sample">sample price</span></p></div></article><article class="card tilt reveal"><img src="__PIC8__" alt="Giant Bubble Wand Kit"><div><h3>Giant Bubble Wand Kit</h3><p>Huge shimmering bubbles for garden and park play days.</p><p class="price">CAD 12.99 <span class="sample">sample price</span></p></div></article><article class="card tilt reveal"><img src="__PIC9__" alt="Dinosaur Figure Playset"><div><h3>Dinosaur Figure Playset</h3><p>Detailed dinosaur figures with trees and a play mat included.</p><p class="price">CAD 27.99 <span class="sample">sample price</span></p></div></article><article class="card tilt reveal"><img src="__PIC10__" alt="Watercolour Art Case"><div><h3>Watercolour Art Case</h3><p>Paints, brushes and pencils in one tidy carry case.</p><p class="price">CAD 21.99 <span class="sample">sample price</span></p></div></article><article class="card tilt reveal"><img src="__PIC11__" alt="Children&#x27;s Mini Scooter"><div><h3>Children&#x27;s Mini Scooter</h3><p>A stable three-wheel scooter with adjustable handlebar height.</p><p class="price">CAD 54.99 <span class="sample">sample price</span></p></div></article><article class="card tilt reveal"><img src="__PIC12__" alt="Musical Toy Keyboard"><div><h3>Musical Toy Keyboard</h3><p>Bright keys, demo songs and fun instrument sounds to explore.</p><p class="price">CAD 32.99 <span class="sample">sample price</span></p></div></article></div></div></section>
+
+<section id="prices"><div class="wrap"><h2 class="reveal">Price <span>list</span></h2>
+<p class="lead reveal">Sample/demo prices only — final quotes are confirmed in store.</p>
+<div class="prices"><div class="prow reveal"><span>Wooden Train Set Deluxe <span class="sample">sample</span></span><b>CAD 44.99</b></div><div class="prow reveal"><span>Family Board Game Night Pack <span class="sample">sample</span></span><b>CAD 29.99</b></div><div class="prow reveal"><span>Die-cast Classic Toy Car <span class="sample">sample</span></span><b>CAD 14.99</b></div><div class="prow reveal"><span>Rainbow Kite & Outdoor Kit <span class="sample">sample</span></span><b>CAD 19.99</b></div><div class="prow reveal"><span>Birthday Gift Wrapping <span class="sample">sample</span></span><b>Free in store</b></div><div class="prow reveal"><span>Toy Repair & Spare Parts <span class="sample">sample</span></span><b>from CAD 9.99</b></div></div></div></section>
+
+<section id="gallery"><div class="wrap"><h2 class="reveal">Inside <span>WonderWagon Toys</span></h2>
+<p class="lead reveal">Tap any photo to view it larger.</p><div class="gal"><figure class="reveal"><img src="__PIC13__" alt="Family game night, sorted"><figcaption>Family game night, sorted</figcaption></figure><figure class="reveal"><img src="__PIC14__" alt="Little classics for collectors"><figcaption>Little classics for collectors</figcaption></figure><figure class="reveal"><img src="__PIC15__" alt="Outdoor play, all year round"><figcaption>Outdoor play, all year round</figcaption></figure></div></div></section>
+
+<section id="reviews"><div class="wrap"><h2 class="reveal">Customer <span>reviews</span></h2>
+<p class="lead reveal">Sample reviews shown for demonstration.</p><div class="grid"><article class="rev reveal"><div class="stars">★★★★★</div><p>“My twins refuse to leave the train corner. Staff wrapped our birthday gifts beautifully and the prices were fair.”</p><b>Megan Hartley</b><span class="sample">sample review</span></article><article class="rev reveal"><div class="stars">★★★★★</div><p>“Bought the robot buddy for my son — he has not put it down for a week. Genuine, friendly service.”</p><b>Omar Farouk</b><span class="sample">sample review</span></article><article class="rev reveal"><div class="stars">★★★★★</div><p>“The dollhouse is even prettier in person. This is now our family's go-to toy shop in Toronto.”</p><b>Claire Dubois</b><span class="sample">sample review</span></article></div></div></section>
+
+<section id="faq"><div class="wrap"><h2 class="reveal">Frequently asked <span>questions</span></h2><div><div class="faq reveal"><button type="button">Do you offer gift wrapping?<span>+</span></button><div class="ans"><p>Yes — free gift wrapping in store, with a hand-written card if you would like one.</p></div></div><div class="faq reveal"><button type="button">Can I exchange a toy?<span>+</span></button><div class="ans"><p>Unopened toys can be exchanged within 30 days with the receipt (sample policy).</p></div></div><div class="faq reveal"><button type="button">Do you host birthday parties?<span>+</span></button><div class="ans"><p>Our play corner hosts small birthday groups on weekends — send an enquiry to book.</p></div></div></div></div></section>
+
+<section id="contact"><div class="wrap split">
+<div class="info reveal"><h2>Visit or <span>enquire</span></h2>
+<p><b>Business:</b> WonderWagon Toys</p><p><b>Address:</b> 214 Queen Street West, Toronto (sample address)</p>
+<p><b>City:</b> Toronto, Canada</p><p><b>Opening hours:</b> Mon–Sat 9am–8pm · Sun 10am–6pm</p>
+<p><b>Email:</b> <a href="mailto:ghaziakhan0525@gmail.com">ghaziakhan0525@gmail.com</a></p>
+<p>This is a demo website. Enquiries sent through the form are saved only in your own browser (localStorage) — nothing is sent to a server.</p></div>
+<div class="reveal"><form id="enquiry" data-key="enquiries-06-toy-store">
+<label>Your name<input id="fName" name="name" type="text" required placeholder="e.g. Alex Morgan"></label>
+<label>Your email<input id="fEmail" name="email" type="email" required placeholder="you@example.com"></label>
+<label>Service / product<select id="fService" name="service" required><option>Plush & Soft Toys</option><option>Building Blocks</option><option>Robot Toys</option><option>Dollhouses</option><option>Board Games</option><option>Birthday Party Booking</option></select></label>
+<label>Your message<textarea id="fMsg" name="message" rows="4" required placeholder="Tell us what you need..."></textarea></label>
+<button class="btn" type="submit">Send Enquiry</button>
+<div class="thanks" id="thanks" role="status"></div>
+</form></div></div></section>
+
+<footer><b>WonderWagon Toys</b> · Toronto, Canada<br>Demo website with sample data &amp; sample prices · Contact: ghaziakhan0525@gmail.com<br>© 2026 WonderWagon Toys (demo)</footer>
+<div class="lightbox" id="lightbox"><img id="lightboxImg" alt=""></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const burger=$('#burger'),nav=$('#nav');
+burger.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.addEventListener('click',e=>{if(e.target.tagName==='A')nav.classList.remove('open')});
+const pc=$('#particles');
+for(let i=0;i<26;i++){const d=document.createElement('i');const s=4+Math.random()*10;
+d.style.cssText=`left:${Math.random()*100}%;bottom:-20px;width:${s}px;height:${s}px;animation-duration:${7+Math.random()*9}s;animation-delay:${Math.random()*8}s`;pc.appendChild(d)}
+$$('.tilt').forEach(el=>{el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();
+const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+el.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-4px)`});
+el.addEventListener('mouseleave',()=>el.style.transform='')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+$$('.reveal').forEach(el=>io.observe(el));
+$$('.faq button').forEach(b=>b.addEventListener('click',()=>{const f=b.parentElement;const was=f.classList.contains('open');
+$$('.faq').forEach(x=>x.classList.remove('open'));if(!was)f.classList.add('open')}));
+const lb=$('#lightbox'),lbi=$('#lightboxImg');
+$$('.gal figure').forEach(f=>f.addEventListener('click',()=>{lbi.src=f.querySelector('img').src;lbi.alt=f.querySelector('img').alt;lb.classList.add('open')}));
+lb.addEventListener('click',()=>lb.classList.remove('open'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+const form=$('#enquiry');
+form.addEventListener('submit',e=>{e.preventDefault();
+const data={name:$('#fName').value.trim(),email:$('#fEmail').value.trim(),service:$('#fService').value,message:$('#fMsg').value.trim(),at:new Date().toISOString()};
+const key=form.dataset.key;const saved=JSON.parse(localStorage.getItem(key)||'[]');saved.push(data);
+localStorage.setItem(key,JSON.stringify(saved));
+const t=$('#thanks');t.style.display='block';
+t.textContent=`Thank you, ${data.name}! Your enquiry about "${data.service}" has been saved on this device (demo). We would normally reply to ${data.email} within one working day.`;
+form.reset();t.scrollIntoView({behavior:'smooth',block:'center'})});
+</script>
+
+<script>
+(function(){var hero=document.querySelector('.hero'),deco=document.querySelector('.heroDeco'),parts=document.querySelector('.particles');
+if(!hero)return;hero.addEventListener('mousemove',function(e){var r=hero.getBoundingClientRect();
+var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+if(deco)deco.style.transform='translate('+(x*-18)+'px,'+(y*-14)+'px)';
+if(parts)parts.style.transform='translate('+(x*12)+'px,'+(y*10)+'px)';});
+hero.addEventListener('mouseleave',function(){if(deco)deco.style.transform='';if(parts)parts.style.transform='';});})();
+</script>
+</body></html>
